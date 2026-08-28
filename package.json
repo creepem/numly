@@ -1,0 +1,69 @@
+{
+  "name": "numly",
+  "version": "1.0.0",
+  "description": "Tiny, typed number formatting — a modern alternative to Numeral.js. Thousands separators, abbreviations, currency, bytes, percentages, ordinals, durations, and locales in ~3 KB.",
+  "keywords": [
+    "number",
+    "format",
+    "number-format",
+    "numeral",
+    "numeral.js",
+    "numeral-alternative",
+    "currency",
+    "bytes",
+    "percentage",
+    "ordinal",
+    "abbreviate",
+    "humanize",
+    "thousands-separator",
+    "unformat",
+    "typescript",
+    "i18n"
+  ],
+  "license": "MIT",
+  "author": "creepem",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/creepem/numly.git"
+  },
+  "homepage": "https://github.com/creepem/numly#readme",
+  "bugs": {
+    "url": "https://github.com/creepem/numly/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "bench": "npm run build && node bench/bench.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "numeral": "^2.0.6",
+    "tinybench": "^2.9.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}
